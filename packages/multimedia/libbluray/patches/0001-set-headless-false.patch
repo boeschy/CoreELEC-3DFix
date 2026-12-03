@@ -23,6 +23,6 @@ diff --git a/src/libbluray/bdj/bdj.c b/src/libbluray/bdj/bdj.c
 +    BD_DEBUG(DBG_BDJ | DBG_CRIT, "Use /storage/.kodi/userdata/addon_data/tools.jre.zulu as cache dir.\n");
 +    option[n++].optionString = str_dup   ("-Djava.awt.headless=false");
 +    BD_DEBUG(DBG_CRIT | DBG_BDJ, "Disable X11 check\n");
- #ifdef HAVE_BDJ_J2ME
-     option[n++].optionString = str_printf("-Djava.home=%s", java_home);
-     option[n++].optionString = str_printf("-Xbootclasspath/a:%s/lib/xmlparser.jar", java_home);
+ #ifndef HAVE_BDJ_J2ME
+     /* Leave SIGINT, SIGTERM and SIGHUP to the application. Without -Xrs HotSpot installs its
+      * own handlers and calls exit() from a JVM thread while the application is running. */

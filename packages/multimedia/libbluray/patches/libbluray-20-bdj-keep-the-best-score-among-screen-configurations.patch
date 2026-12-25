@@ -118,22 +118,24 @@ index c058438d4c..8847c19c48 100644
                  hvc = hvcArray[i];
 +            }
 +        }
-         return hvc;
+         return getS3DConfiguration(hvc, hvct);
      }
  
-@@ -65,9 +69,13 @@ public class HVideoDevice extends HScreenDevice {
-         int score = -1;
+ 
+@@ -73,11 +73,14 @@
          HVideoConfiguration hvc = null;
-         for (int i = 0; i < hvcArray.length; i++) 
+         HVideoConfigTemplate hvct = null;
+         for (int i = 0; i < hvcArray.length; i++)
 -            for (int j = 0; j < hvcta.length; j++)
--                if (hvcta[j].match(hvcArray[i]) > score)
+-                if (hvcta[j].match(hvcArray[i]) > score) {
 +            for (int j = 0; j < hvcta.length; j++) {
 +                int s = hvcta[j].match(hvcArray[i]);
 +                if (s > score) {
 +                    score = s;
                      hvc = hvcArray[i];
-+                }
+                     hvct = hvcta[j];
+                 }
 +            }
-         return hvc;
+         return getS3DConfiguration(hvc, hvct);
      }
  
